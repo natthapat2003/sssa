@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Current State
     let currentLang = localStorage.getItem('site_lang') || 'th';
     let soundEnabled = localStorage.getItem('site_sound') !== 'false';
-    let currentTheme = localStorage.getItem('site_theme') || 'dark';
+    let currentTheme = localStorage.getItem('site_theme') || 'light';
 
     // Apply Initial Theme
     document.documentElement.setAttribute('data-theme', currentTheme);
