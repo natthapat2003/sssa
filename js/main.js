@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Main Application Script
+   Main Application Script - Fastwork Service & Portfolio Platform
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,20 +12,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.setAttribute('data-theme', currentTheme);
     updateThemeIcon();
 
-    // Setup Web Audio API Synthesizer for UI sound effects
+    // Web Audio API Synthesizer for UI sound effects
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     
     function playClickSound() {
         if (!soundEnabled || !audioCtx) return;
         try {
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5 note
-            osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08); // A5 note
+            osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
             gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
             osc.connect(gain);
@@ -64,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Global Click Listener for Sounds
-    document.querySelectorAll('button, a, .tab-btn, .proj-filter-btn').forEach(el => {
+    document.querySelectorAll('button, a, .tab-btn, .calc-box, .calc-box-check').forEach(el => {
         el.addEventListener('click', () => playClickSound());
     });
 
@@ -94,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Restart Typing Animation with new language words
         startTypingEffect();
     }
 
@@ -132,8 +129,8 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================================================== */
     const typingTextEl = document.getElementById('typingText');
     const rolesByLang = {
-        th: ['Full-Stack Software Engineer', 'UI/UX Design Enthusiast', 'AI Application Innovator', 'Problem Solver'],
-        en: ['Full-Stack Software Engineer', 'UI/UX Design Enthusiast', 'AI Application Innovator', 'Problem Solver']
+        th: ['Vue.js 3 & Next.js 14', 'Node.js & Python API', 'OpenAI GPT & AI Chatbot', 'Admin Dashboard & Database'],
+        en: ['Vue.js 3 & Next.js 14', 'Node.js & Python API', 'OpenAI GPT & AI Chatbot', 'Admin Dashboard & Database']
     };
     let roleIndex = 0;
     let charIndex = 0;
@@ -164,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let speed = isDeleting ? 40 : 80;
 
         if (!isDeleting && charIndex === currentWord.length) {
-            speed = 2000; // Pause at full word
+            speed = 2000;
             isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
@@ -207,7 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.classList.toggle('active');
         });
 
-        // Close mobile drawer when clicking a link
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
@@ -265,6 +261,106 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', animateStats);
 
     /* ==========================================================================
+       Interactive Price Calculator Logic
+       ========================================================================== */
+    const baseTypeInputs = document.querySelectorAll('input[name="baseType"]');
+    const addonCheckboxes = document.querySelectorAll('.addon-check');
+    const calcTotalPriceEl = document.getElementById('calcTotalPrice');
+    const calcDaysEl = document.getElementById('calcDays');
+    const calcSelectedListEl = document.getElementById('calcSelectedList');
+    const sendCustomQuoteBtn = document.getElementById('sendCustomQuoteBtn');
+
+    function updateCalculator() {
+        let total = 0;
+        let totalDays = 0;
+        let selectedItems = [];
+
+        // Base type selection
+        const checkedBase = document.querySelector('input[name="baseType"]:checked');
+        if (checkedBase) {
+            const basePrice = parseInt(checkedBase.value);
+            const baseDays = parseInt(checkedBase.getAttribute('data-days'));
+            const baseName = checkedBase.getAttribute('data-name');
+            total += basePrice;
+            totalDays += baseDays;
+            selectedItems.push({ name: baseName, price: basePrice });
+        }
+
+        // Add-on selections
+        addonCheckboxes.forEach(chk => {
+            if (chk.checked) {
+                const price = parseInt(chk.value);
+                const days = parseInt(chk.getAttribute('data-days'));
+                const name = chk.getAttribute('data-name');
+                total += price;
+                totalDays += days;
+                selectedItems.push({ name: name, price: price });
+            }
+        });
+
+        // Update UI
+        if (calcTotalPriceEl) calcTotalPriceEl.textContent = '฿' + total.toLocaleString();
+        if (calcDaysEl) calcDaysEl.textContent = totalDays + ' วัน';
+
+        if (calcSelectedListEl) {
+            calcSelectedListEl.innerHTML = selectedItems.map(item => `
+                <div class="summary-item-line">
+                    <span>• ${item.name}</span>
+                    <strong>+฿${item.price.toLocaleString()}</strong>
+                </div>
+            `).join('');
+        }
+
+        return { total, totalDays, selectedItems };
+    }
+
+    baseTypeInputs.forEach(i => i.addEventListener('change', updateCalculator));
+    addonCheckboxes.forEach(c => c.addEventListener('change', updateCalculator));
+    updateCalculator();
+
+    if (sendCustomQuoteBtn) {
+        sendCustomQuoteBtn.addEventListener('click', () => {
+            const estimate = updateCalculator();
+            const contactPackageSelect = document.getElementById('contactPackage');
+            const contactMessageTextarea = document.getElementById('contactMessage');
+            const contactSection = document.getElementById('contact');
+
+            if (contactPackageSelect) contactPackageSelect.value = "Custom Quote";
+            if (contactMessageTextarea) {
+                const itemsText = estimate.selectedItems.map(i => `- ${i.name} (฿${i.price.toLocaleString()})`).join('\n');
+                contactMessageTextarea.value = `สวัสดีครับ สนใจประเมินราคาระบบตามสั่ง (Custom Quote):\n${itemsText}\n\nระยะเวลาประเมิน: ${estimate.totalDays} วัน\nราคารวมประเมิน: ฿${estimate.total.toLocaleString()}\n\nรายละเอียดเพิ่มเติม: `;
+            }
+
+            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+            showToast('สร้างใบเสนอราคาใส่แบบฟอร์มแล้ว สามารถกรอกชื่อและส่งได้เลยครับ!', 'success');
+        });
+    }
+
+    /* ==========================================================================
+       Package Selection Button Triggers
+       ========================================================================== */
+    const packMap = {
+        p1: "Branding Online (฿5,500)",
+        p2: "Starter Web (฿9,900)",
+        p3: "Business WebApp (฿25,000)",
+        p4: "Enterprise & AI (฿35,900)"
+    };
+
+    document.querySelectorAll('.select-pack-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const packId = btn.getAttribute('data-pack');
+            const packName = packMap[packId] || "Custom Quote";
+            const contactPackageSelect = document.getElementById('contactPackage');
+            const contactSection = document.getElementById('contact');
+
+            if (contactPackageSelect) contactPackageSelect.value = packName;
+            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+
+            showToast(`เลือกแพ็กเกจ ${packName} เรียบร้อยแล้วครับ!`, 'success');
+        });
+    });
+
+    /* ==========================================================================
        Skills Category Filtering
        ========================================================================== */
     const skillTabs = document.querySelectorAll('.skills-tabs .tab-btn');
@@ -281,32 +377,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const category = card.getAttribute('data-category');
                 if (filter === 'all' || category === filter) {
                     card.style.display = 'block';
-                    card.style.opacity = '1';
-                } else {
-                    card.style.display = 'none';
-                    card.style.opacity = '0';
-                }
-            });
-        });
-    });
-
-    /* ==========================================================================
-       Projects Category Filtering
-       ========================================================================== */
-    const projectTabs = document.querySelectorAll('.project-filters .proj-filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    projectTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            projectTabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-
-            const filter = tab.getAttribute('data-filter');
-
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
-                    card.style.display = 'flex';
                 } else {
                     card.style.display = 'none';
                 }
@@ -322,48 +392,39 @@ document.addEventListener('DOMContentLoaded', () => {
             title: "Smart AI Analytics Dashboard",
             img: "assets/images/project1.jpg",
             category: "Web Application / AI",
-            description: {
-                th: "ระบบแดชบอร์ดบริหารข้อมูลสำหรับองค์กร เชื่อมต่อข้อมูลเรียลไทม์จากระบบ ERP และโซเชียลมีเดีย มีระบบ AI ช่วยทำความเข้าใจพฤติกรรมลูกค้า แจ้งเตือนวิเคราะห์โอกาสทำกำไรอัตโนมัติ",
-                en: "Enterprise analytics dashboard connecting real-time telemetry, social sentiment, and revenue forecasting powered by advanced AI prediction models."
-            },
+            description: "ระบบแดชบอร์ดบริหารข้อมูลสำหรับองค์กร เชื่อมต่อข้อมูลเรียลไทม์จากระบบ ERP และโซเชียลมีเดีย มีระบบ AI ช่วยทำความเข้าใจพฤติกรรมลูกค้า แจ้งเตือนวิเคราะห์โอกาสทำกำไรอัตโนมัติ",
             features: [
                 "Real-time Data Streaming via WebSockets",
-                "Automated AI Summary Reports & Insights",
+                "Automated AI Summary Reports & Insights (GPT API)",
                 "Customizable Widget Drag-and-Drop Layout",
-                "High Performance Charts with ChartJS & D3"
+                "LINE Notify Automated Order Alerts"
             ],
-            tech: ["React.js", "TypeScript", "Node.js", "Python FastAPI", "OpenAI API", "Tailwind CSS"],
+            tech: ["Vue 3", "Next.js", "Node.js", "Python FastAPI", "OpenAI API", "PostgreSQL"],
             liveUrl: "https://example.com/demo1",
             githubUrl: "https://github.com/example/analytics-dashboard"
         },
         p2: {
             title: "IoT Smart Home Control Mobile App",
             img: "assets/images/project2.jpg",
-            category: "Mobile Application",
-            description: {
-                th: "แอปพลิเคชันสำหรับสมาร์ตโฟนเพื่อควบคุมระบบไฟฟ้า แสงสว่าง และกล้องวงจรปิดในบ้าน มีระบบสั่งการด้วยเสียง คำนวณค่าไฟฟ้าล่วงหน้า และตั้งเวลาการทำงานอัตโนมัติ",
-                en: "Comprehensive mobile app to control IoT devices, monitor live energy consumption, voice control integrations, and security camera streams."
-            },
+            category: "Mobile Application & IoT",
+            description: "แอปพลิเคชันสำหรับสมาร์ตโฟนเพื่อควบคุมระบบไฟฟ้า แสงสว่าง และกล้องวงจรปิดในบ้าน มีระบบสั่งการด้วยเสียง คำนวณค่าไฟฟ้าล่วงหน้า และตั้งเวลาการทำงานอัตโนมัติ",
             features: [
                 "Biometric TouchID / FaceID Authentication",
                 "Real-time Device State Synchronization",
                 "Voice Command Recognition",
                 "Electricity Cost Estimation & Alerts"
             ],
-            tech: ["React Native", "Expo", "MQTT", "Node.js", "MongoDB", "WebSockets"],
+            tech: ["React Native", "Expo", "MQTT", "Node.js", "Firebase", "WebSockets"],
             liveUrl: "https://example.com/demo2",
             githubUrl: "https://github.com/example/smarthome-app"
         },
         p3: {
             title: "Luxury Fashion E-Commerce Store",
             img: "assets/images/project3.jpg",
-            category: "E-Commerce",
-            description: {
-                th: "เว็บไซต์ซื้อขายสินค้าแฟชั่นแบรนด์เนม ออกแบบด้วยสไตล์ Minimalist Luxury รองรับระบบชำระเงิน Stripe, PromptPay และบัตรเครดิต มีระบบจัดการคลังสินค้าอัตโนมัติ",
-                en: "High-end luxury e-commerce web application featuring frictionless multi-currency checkout, dynamic inventory tracking, and ultra-fast page loads."
-            },
+            category: "E-Commerce & Admin Portal",
+            description: "เว็บไซต์ซื้อขายสินค้าแฟชั่นแบรนด์เนม ออกแบบด้วยสไตล์ Minimalist Luxury รองรับระบบชำระเงิน Stripe, PromptPay และบัตรเครดิต มีระบบจัดการคลังสินค้าอัตโนมัติ",
             features: [
-                "Seamless Multi-Currency Checkout (Stripe & Credit)",
+                "Seamless Multi-Currency Checkout (Stripe & PromptPay)",
                 "Full Server-Side Rendering (SSR) for Instant Load",
                 "Wishlist & Real-time Stock Counter",
                 "Integrated Admin Order Management Dashboard"
@@ -385,14 +446,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = projectsData[projId];
             if (!data || !modalBody) return;
 
-            const descText = data.description[currentLang] || data.description.th;
-
             modalBody.innerHTML = `
                 <div style="max-height: 80vh;">
                     <img src="${data.img}" alt="${data.title}" style="width:100%; height:260px; object-fit:cover; border-radius:16px; margin-bottom:1.5rem; border:1px solid var(--border-color);">
                     <span class="tag" style="margin-bottom:0.5rem; display:inline-block;">${data.category}</span>
                     <h2 style="font-size:1.75rem; margin-bottom:1rem;">${data.title}</h2>
-                    <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem; line-height:1.6;">${descText}</p>
+                    <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem; line-height:1.6;">${data.description}</p>
                     
                     <h4 style="font-size:1.1rem; margin-bottom:0.8rem; color:var(--accent-secondary);">คุณสมบัติเด่น (Key Features):</h4>
                     <ul style="padding-left:1.25rem; margin-bottom:1.5rem; color:var(--text-muted);">
@@ -415,17 +474,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    if (modalCloseBtn) {
-        modalCloseBtn.addEventListener('click', () => {
-            projectModal.classList.remove('active');
-        });
-    }
-
-    if (projectModal) {
-        projectModal.addEventListener('click', (e) => {
-            if (e.target === projectModal) projectModal.classList.remove('active');
-        });
-    }
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', () => projectModal.classList.remove('active'));
+    if (projectModal) projectModal.addEventListener('click', (e) => { if (e.target === projectModal) projectModal.classList.remove('active'); });
 
     /* ==========================================================================
        Resume Modal Viewer
@@ -434,23 +484,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const resumeModal = document.getElementById('resumeModal');
     const resumeCloseBtn = document.getElementById('resumeCloseBtn');
 
-    if (openResumeBtn && resumeModal) {
-        openResumeBtn.addEventListener('click', () => {
-            resumeModal.classList.add('active');
-        });
-    }
-
-    if (resumeCloseBtn && resumeModal) {
-        resumeCloseBtn.addEventListener('click', () => {
-            resumeModal.classList.remove('active');
-        });
-    }
-
-    if (resumeModal) {
-        resumeModal.addEventListener('click', (e) => {
-            if (e.target === resumeModal) resumeModal.classList.remove('active');
-        });
-    }
+    if (openResumeBtn && resumeModal) openResumeBtn.addEventListener('click', () => resumeModal.classList.add('active'));
+    if (resumeCloseBtn && resumeModal) resumeCloseBtn.addEventListener('click', () => resumeModal.classList.remove('active'));
+    if (resumeModal) resumeModal.addEventListener('click', (e) => { if (e.target === resumeModal) resumeModal.classList.remove('active'); });
 
     /* ==========================================================================
        Contact Form & Email Copy
@@ -473,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('contactName').value;
-            showToast(`ขอบคุณครับคุณ ${name}! ส่งข้อความเรียบร้อยแล้ว`, 'success');
+            showToast(`ขอบคุณครับคุณ ${name}! ส่งข้อความประเมินราคาเรียบร้อยแล้ว ผมจะติดต่อกลับโดยเร็วที่สุดครับ`, 'success');
             contactForm.reset();
         });
     }

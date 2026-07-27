@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="หน้าเว็บแนะนำตัวและแฟ้มสะสมผลงาน (Portfolio) ของ ณัฐพัฒน์ สุวรรณโท - Full-Stack Developer & UI/UX Designer">
-    <meta name="keywords" content="Portfolio, Full-Stack Developer, Web Developer, UI/UX Designer, Thailand Developer, แนะนำตัว, ผลงาน">
+    <meta name="description" content="ณัฐพัฒน์ สุวรรณโท - Full Stack Developer รับทำ Web Application, ระบบหลังบ้าน Admin Dashboard และ AI Chatbot ยกระดับธุรกิจของคุณ">
+    <meta name="keywords" content="รับทำเว็บ, รับทำ Web Application, Full Stack Developer, รับทำ AI Chatbot, ระบบหลังบ้าน, Admin Dashboard, ณัฐพัฒน์ สุวรรณโท">
     <meta name="author" content="ณัฐพัฒน์ สุวรรณโท (Natthaphat Suwannatho)">
-    <title>ณัฐพัฒน์ สุวรรณโท | Personal Portfolio & Bio</title>
+    <title>ณัฐพัฒน์ สุวรรณโท | Full Stack Developer & Web App Solutions</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,16 +30,17 @@
     <header class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#hero" class="nav-logo">
-                <span class="logo-accent">&lt;</span><span class="logo-text">Natthaphat</span><span class="logo-accent">/&gt;</span>
+                <span class="logo-accent">&lt;</span><span class="logo-text">Natthaphat.dev</span><span class="logo-accent">/&gt;</span>
             </a>
 
             <nav class="nav-links" id="navLinks">
                 <a href="#hero" class="nav-link active" data-i18n="nav.home">หน้าแรก</a>
-                <a href="#about" class="nav-link" data-i18n="nav.about">เกี่ยวกับฉัน</a>
-                <a href="#skills" class="nav-link" data-i18n="nav.skills">ทักษะ</a>
+                <a href="#packages" class="nav-link" data-i18n="nav.packages">แพ็กเกจ & ราคา</a>
+                <a href="#calculator" class="nav-link" data-i18n="nav.calculator">คำนวณราคา</a>
+                <a href="#skills" class="nav-link" data-i18n="nav.skills">ทักษะ & Tech Stack</a>
                 <a href="#projects" class="nav-link" data-i18n="nav.projects">ผลงานเด่น</a>
-                <a href="#timeline" class="nav-link" data-i18n="nav.timeline">ประวัติ</a>
-                <a href="#contact" class="nav-link" data-i18n="nav.contact">ติดต่อ</a>
+                <a href="#whyus" class="nav-link" data-i18n="nav.whyus">ทำไมต้องเลือกผม</a>
+                <a href="#contact" class="nav-link" data-i18n="nav.contact">ติดต่อสั่งงาน</a>
             </nav>
 
             <div class="nav-actions">
@@ -59,6 +60,10 @@
                     <i class="fa-solid fa-volume-high" id="soundIcon"></i>
                 </button>
 
+                <a href="#contact" class="btn btn-primary btn-sm nav-cta-btn">
+                    <i class="fa-solid fa-comments"></i> <span data-i18n="nav.chat">ทักปรึกษาฟรี</span>
+                </a>
+
                 <!-- Mobile Menu Button -->
                 <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
                     <span></span>
@@ -77,47 +82,52 @@
                 <div class="hero-content">
                     <div class="badge-status">
                         <span class="pulse-dot"></span>
-                        <span data-i18n="hero.status">พร้อมรับงานพัฒนาซอฟต์แวร์ & Freelance</span>
+                        <span data-i18n="hero.status">🚀 พร้อมรับพัฒนา Web Application, ระบบหลังบ้าน & AI Chatbot</span>
                     </div>
 
                     <h1 class="hero-title">
-                        <span data-i18n="hero.greeting">สวัสดีครับ! ผม</span> <span class="gradient-text">ณัฐพัฒน์ สุวรรณโท</span> 👋
+                        <span data-i18n="hero.role_title">Full Stack Developer</span><br>
+                        <span data-i18n="hero.greeting">รับพัฒนาเว็บ &amp; ระบบโดย</span> <span class="gradient-text">ณัฐพัฒน์ สุวรรณโท</span>
                     </h1>
 
                     <div class="typing-container">
-                        <span class="typing-prefix" data-i18n="hero.im">ตำแหน่ง:</span>
+                        <span class="typing-prefix" data-i18n="hero.im">ความเชี่ยวชาญ:</span>
                         <span class="typing-text" id="typingText"></span><span class="cursor">&nbsp;</span>
                     </div>
 
                     <p class="hero-description" data-i18n="hero.description">
-                        นักพัฒนาเว็บแอปพลิเคชันที่มีความหลงใหลในการสร้างสรรค์ประสบการณ์ดิจิทัลระดับพรีเมียม ผสมผสานดีไซน์ที่สวยงาม ทันสมัย เข้ากับโค้ดที่มีประสิทธิภาพสูงและเสถียร
+                        เปลี่ยนไอเดียธุรกิจของคุณให้เป็น Web Application ที่ใช้งานได้จริง! บริการเขียนเว็บองค์กร ระบบหลังบ้าน Admin Dashboard และ AI Chatbot อัจฉริยะ (GPT / LINE / Telegram) มั่นใจได้ใน Clean Code และการดูแลหลังจบงาน
                     </p>
 
                     <div class="hero-cta-group">
-                        <a href="#projects" class="btn btn-primary">
-                            <i class="fa-solid fa-rocket"></i> <span data-i18n="hero.btn_projects">ดูผลงานเด่น</span>
+                        <a href="#packages" class="btn btn-primary">
+                            <i class="fa-solid fa-tags"></i> <span data-i18n="hero.btn_packages">ดูแพ็กเกจราคาเริ่มต้น (฿5,500)</span>
                         </a>
-                        <button class="btn btn-outline" id="openResumeBtn">
-                            <i class="fa-solid fa-file-pdf"></i> <span data-i18n="hero.btn_resume">ดาวน์โหลด CV</span>
+                        <a href="#calculator" class="btn btn-outline">
+                            <i class="fa-solid fa-calculator"></i> <span data-i18n="hero.btn_calc">คำนวณราคาตามความต้องการ</span>
+                        </a>
+                        <button class="btn btn-glass" id="openResumeBtn">
+                            <i class="fa-solid fa-file-pdf"></i> <span data-i18n="hero.btn_resume">ดู CV / โปรไฟล์</span>
                         </button>
-                        <a href="#contact" class="btn btn-glass">
-                            <i class="fa-paper-plane fa-regular"></i> <span data-i18n="hero.btn_contact">คุยงานกับผม</span>
-                        </a>
                     </div>
 
-                    <!-- Counter Stats -->
+                    <!-- Fastwork-Style Trust Stats -->
                     <div class="hero-stats">
                         <div class="stat-card">
-                            <div class="stat-number" data-target="4">0</div>
-                            <div class="stat-label" data-i18n="hero.stat_exp">+ ปีประสบการณ์</div>
+                            <div class="stat-number" data-target="96">0</div>
+                            <div class="stat-label" data-i18n="hero.stat_success">% อัตรางานสำเร็จ</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-number" data-target="35">0</div>
-                            <div class="stat-label" data-i18n="hero.stat_projects">+ โปรเจกต์สำเร็จ</div>
+                            <div class="stat-label" data-i18n="hero.stat_projects">+ โปรเจกต์ส่งมอบแล้ว</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-number" data-target="99">0</div>
                             <div class="stat-label" data-i18n="hero.stat_satisfaction">% ความพึงพอใจลูกค้า</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number-text"><i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> 9 นาที</div>
+                            <div class="stat-label" data-i18n="hero.stat_reply">ความเร็วตอบกลับเฉลี่ย</div>
                         </div>
                     </div>
                 </div>
@@ -125,31 +135,252 @@
                 <div class="hero-avatar-wrapper">
                     <div class="avatar-glow-ring"></div>
                     <div class="avatar-box">
-                        <img src="assets/images/avatar.jpg" alt="Profile Portrait" class="avatar-img" id="heroAvatar">
+                        <img src="assets/images/avatar.jpg" alt="ณัฐพัฒน์ สุวรรณโท Portrait" class="avatar-img" id="heroAvatar">
                         <div class="floating-badge badge-1">
                             <i class="fa-brands fa-react"></i> React & Next.js
                         </div>
                         <div class="floating-badge badge-2">
-                            <i class="fa-brands fa-node-js"></i> Node.js & API
+                            <i class="fa-brands fa-node-js"></i> Node.js & Python API
                         </div>
                         <div class="floating-badge badge-3">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> UI/UX Design
+                            <i class="fa-solid fa-robot"></i> AI Chatbot & GPT API
                         </div>
                     </div>
                 </div>
             </div>
             
-            <a href="#about" class="scroll-down-indicator" aria-label="Scroll Down">
+            <a href="#packages" class="scroll-down-indicator" aria-label="Scroll Down">
                 <i class="fa-solid fa-chevron-down"></i>
             </a>
         </section>
 
-        <!-- About Me Section -->
+        <!-- Service Packages Section (Fastwork Pricing Tiers) -->
+        <section id="packages" class="section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle" data-i18n="packages.subtitle">SERVICE PACKAGES & PRICING</span>
+                    <h2 class="section-title" data-i18n="packages.title">แพ็กเกจบริการพัฒนา Web &amp; System</h2>
+                    <p class="section-desc-sub" data-i18n="packages.desc">เลือกแพ็กเกจตามงบประมาณและความต้องการธุรกิจของคุณ หรือปรึกษาเพื่อปรับแต่งขอบเขตงานได้ครับ</p>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="packages-grid">
+                    <!-- Tier 1: Branding Online -->
+                    <div class="package-card tier-1">
+                        <div class="package-badge-top">🟢 LEVEL 1</div>
+                        <div class="package-header">
+                            <h3 class="package-name">Branding Online</h3>
+                            <div class="package-price">฿5,500 <span class="price-unit">/ งาน</span></div>
+                            <p class="package-short" data-i18n="packages.p1_short">หน้าเดียวแนะนำแบรนด์ / สินค้า / บริการ พร้อมใช้งานทันที</p>
+                        </div>
+                        <div class="package-meta">
+                            <span><i class="fa-regular fa-clock"></i> ระยะเวลา 7 วัน</span>
+                            <span><i class="fa-solid fa-arrows-rotate"></i> แก้ไขได้ 2 ครั้ง</span>
+                        </div>
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check feature-check"></i> หน้าเดียวแบบ Landing Page (Single Page)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> Vue 3 / HTML5 + Bootstrap / Tailwind</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> รองรับมือถือ 100% (Responsive)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ทำ SEO + AEO โครงสร้างพื้นฐาน</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ปุ่มติดต่อ LINE / ปุ่มโทรออก / ฟอร์มติดต่อ</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> Setup โฮสติ้งพร้อมใช้งานทันที</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full select-pack-btn" data-pack="p1">
+                            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="packages.btn_select">เลือกแพ็กเกจนี้ (฿5,500)</span>
+                        </button>
+                    </div>
+
+                    <!-- Tier 2: Starter Web (Featured) -->
+                    <div class="package-card tier-2 featured">
+                        <div class="package-badge-top featured-tag">🟡 RECOMMENDED</div>
+                        <div class="package-header">
+                            <h3 class="package-name">Starter Web</h3>
+                            <div class="package-price">฿9,900 <span class="price-unit">/ งาน</span></div>
+                            <p class="package-short" data-i18n="packages.p2_short">เว็บไซต์ธุรกิจพร้อมใช้งาน 2-3 หน้า + ฟอร์มติดต่อส่งอีเมล</p>
+                        </div>
+                        <div class="package-meta">
+                            <span><i class="fa-regular fa-clock"></i> ระยะเวลา 10 วัน</span>
+                            <span><i class="fa-solid fa-arrows-rotate"></i> แก้ไขได้ 3 ครั้ง</span>
+                        </div>
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check feature-check"></i> เว็บไซต์ 2-3 หน้า (หน้าแรก, เกี่ยวกับเรา, ติดต่อ)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ฟอร์มติดต่อส่งข้อมูลเข้าอีเมลบริษัทอัตโนมัติ</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> SEO &amp; Meta Tags ความละเอียดสูง</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> เชื่อมต่อ Google Analytics + Search Console</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> รองรับ SSL HTTPS ความปลอดภัย</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> 🛡️ ประกันและแก้ไขบั๊กฟรี 30 วัน</li>
+                        </ul>
+                        <button class="btn btn-primary btn-full select-pack-btn" data-pack="p2">
+                            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="packages.btn_select">เลือกแพ็กเกจนี้ (฿9,900)</span>
+                        </button>
+                    </div>
+
+                    <!-- Tier 3: Business WebApp -->
+                    <div class="package-card tier-3">
+                        <div class="package-badge-top">🔵 LEVEL 3</div>
+                        <div class="package-header">
+                            <h3 class="package-name">Business WebApp</h3>
+                            <div class="package-price">฿25,000 <span class="price-unit">/ งาน</span></div>
+                            <p class="package-short" data-i18n="packages.p3_short">หน้า Landing + ระบบหลังบ้าน Admin Dashboard จัดการข้อมูลเองได้</p>
+                        </div>
+                        <div class="package-meta">
+                            <span><i class="fa-regular fa-clock"></i> ระยะเวลา 25 วัน</span>
+                            <span><i class="fa-solid fa-arrows-rotate"></i> แก้ไขได้ 5 ครั้ง</span>
+                        </div>
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check feature-check"></i> หน้า Landing Page + ระบบหลังบ้าน (Admin Dashboard)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ระบบสมัครสมาชิก &amp; ล็อกอิน (Login/Signup)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ระบบจัดการข้อมูลแบบ CRUD (เพิ่ม/แก้ไข/ลบ/ดู)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ฐานข้อมูล PostgreSQL / MySQL หรือ Firebase</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ระบบรายงานสรุปผล (Summary Report)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> 🎓 สอนใช้งานระบบ 1 ชั่วโมง + คู่มือ</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full select-pack-btn" data-pack="p3">
+                            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="packages.btn_select">เลือกแพ็กเกจนี้ (฿25,000)</span>
+                        </button>
+                    </div>
+
+                    <!-- Tier 4: Enterprise Full Stack & AI -->
+                    <div class="package-card tier-4">
+                        <div class="package-badge-top">🔴 ENTERPRISE</div>
+                        <div class="package-header">
+                            <h3 class="package-name">Enterprise &amp; AI Chatbot</h3>
+                            <div class="package-price">฿35,900 <span class="price-unit">/ งาน</span></div>
+                            <p class="package-short" data-i18n="packages.p4_short">Full Stack Next.js + Node.js พร้อมระบบแยกสิทธิ์ &amp; AI Chatbot</p>
+                        </div>
+                        <div class="package-meta">
+                            <span><i class="fa-regular fa-clock"></i> ระยะเวลา 40 วัน</span>
+                            <span><i class="fa-solid fa-arrows-rotate"></i> แก้ไขได้ 7 ครั้ง</span>
+                        </div>
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check feature-check"></i> Frontend Next.js 14 + Backend Node.js / Python API</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ระบบแยกสิทธิ์ผู้ใช้งาน (Admin / พนักงาน / User)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> 🤖 เชื่อมต่อ AI Chatbot (GPT API / LINE OA / Telegram)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> REST API พร้อมเอกสารประกอบระบบ (API Docs)</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> ระบบค้นหา กรองข้อมูลขั้นสูง &amp; อัปโหลดไฟล์</li>
+                            <li><i class="fa-solid fa-check feature-check"></i> 🎓 สอนทีมงาน 2 ชั่วโมง + ดูแลระบบหลังจบงาน</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full select-pack-btn" data-pack="p4">
+                            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="packages.btn_select">เลือกแพ็กเกจนี้ (฿35,900)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add-on Services Banner -->
+                <div class="addon-banner">
+                    <div class="addon-title"><i class="fa-solid fa-puzzle-piece"></i> ฟีเจอร์เสริมเสริมความสามารถ (Add-ons):</div>
+                    <div class="addon-list">
+                        <span class="addon-chip">💳 ระบบชำระเงิน Stripe / PromptPay (+฿5,000)</span>
+                        <span class="addon-chip">🔔 ระบบแจ้งเตือนเข้า LINE Notify / Telegram (+฿3,000)</span>
+                        <span class="addon-chip">🌐 รองรับหลายภาษา Multi-language (+฿3,500)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Price Calculator Section -->
+        <section id="calculator" class="section-padding bg-alt">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle" data-i18n="calc.subtitle">INTERACTIVE ESTIMATOR</span>
+                    <h2 class="section-title" data-i18n="calc.title">คำนวณราคาและประเมินงบประมาณ</h2>
+                    <p class="section-desc-sub" data-i18n="calc.desc">เลือกฟีเจอร์ที่คุณต้องการเพื่อคำนวณราคาประเมินเบื้องต้นได้แบบเรียลไทม์</p>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="calc-grid">
+                        <div class="calc-options">
+                            <h3 class="calc-step-title"><i class="fa-solid fa-list-check"></i> เลือกรายการฟีเจอร์ที่ต้องการ:</h3>
+                            
+                            <!-- Option 1: Base Type -->
+                            <div class="calc-group">
+                                <label class="calc-group-label">1. ประเภทโครงสร้างเว็บไซต์หลัก:</label>
+                                <div class="calc-radio-group">
+                                    <label class="calc-box">
+                                        <input type="radio" name="baseType" value="5500" checked data-name="Landing Page (1 หน้า)" data-days="7">
+                                        <span class="box-content">
+                                            <strong>Landing Page (1 หน้า)</strong>
+                                            <span class="box-sub">เหมาะสำหรับแนะนำแบรนด์ / สินค้า (฿5,500)</span>
+                                        </span>
+                                    </label>
+                                    <label class="calc-box">
+                                        <input type="radio" name="baseType" value="9900" data-name="เว็บไซต์องค์กร 2-4 หน้า" data-days="10">
+                                        <span class="box-content">
+                                            <strong>เว็บไซต์องค์กร (2-4 หน้า)</strong>
+                                            <span class="box-sub">เหมาะสำหรับบริษัท / ธุรกิจบริการ (฿9,900)</span>
+                                        </span>
+                                    </label>
+                                    <label class="calc-box">
+                                        <input type="radio" name="baseType" value="18000" data-name="Web Application + Admin Dashboard" data-days="20">
+                                        <span class="box-content">
+                                            <strong>Web Application + Admin Dashboard</strong>
+                                            <span class="box-sub">ระบบจัดการข้อมูล / หลังบ้านองค์กร (฿18,000)</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Option 2: Add-on Features -->
+                            <div class="calc-group">
+                                <label class="calc-group-label">2. ฟีเจอร์เสริมเพิ่มเติม (เลือกได้มากกว่า 1 ข้อ):</label>
+                                <div class="calc-checkbox-group">
+                                    <label class="calc-box-check">
+                                        <input type="checkbox" class="addon-check" value="3000" data-name="ระบบสมัครสมาชิก / Login" data-days="3">
+                                        <span>🔑 ระบบสมาชิก &amp; เข้าสู่ระบบ (Login/Register) (+฿3,000)</span>
+                                    </label>
+                                    <label class="calc-box-check">
+                                        <input type="checkbox" class="addon-check" value="5000" data-name="ระบบชำระเงิน (Stripe / PromptPay)" data-days="5">
+                                        <span>💳 ระบบชำระเงิน Stripe / QR PromptPay (+฿5,000)</span>
+                                    </label>
+                                    <label class="calc-box-check">
+                                        <input type="checkbox" class="addon-check" value="8000" data-name="เชื่อมต่อ AI Chatbot (GPT API)" data-days="7">
+                                        <span>🤖 AI Chatbot อัจฉริยะ (GPT / LINE OA) (+฿8,000)</span>
+                                    </label>
+                                    <label class="calc-box-check">
+                                        <input type="checkbox" class="addon-check" value="3000" data-name="ระบบแจ้งเตือนเข้า LINE Notify" data-days="2">
+                                        <span>🔔 แจ้งเตือนยอดคำสั่งซื้อเข้า LINE Notify (+฿3,000)</span>
+                                    </label>
+                                    <label class="calc-box-check">
+                                        <input type="checkbox" class="addon-check" value="3500" data-name="ระบบสลับ 2 ภาษา (TH/EN)" data-days="3">
+                                        <span>🌐 ระบบสลับภาษา ไทย-อังกฤษ (Multi-Language) (+฿3,500)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estimate Summary Panel -->
+                        <div class="calc-summary-panel">
+                            <div class="summary-box">
+                                <h3>สรุปการประเมินราคา</h3>
+                                <div class="selected-summary-list" id="calcSelectedList">
+                                    <!-- Dynamic list -->
+                                </div>
+                                <hr class="calc-hr">
+                                <div class="summary-meta">
+                                    <span>ระยะเวลาพัฒนาประมาณ:</span>
+                                    <strong id="calcDays" class="text-highlight">7 วัน</strong>
+                                </div>
+                                <div class="summary-total">
+                                    <span>ราคารวมประเมิน:</span>
+                                    <div class="total-price" id="calcTotalPrice">฿5,500</div>
+                                </div>
+                                <button class="btn btn-primary btn-full" id="sendCustomQuoteBtn">
+                                    <i class="fa-solid fa-paper-plane"></i> ส่งใบเสนอราคานี้ไปยังแชท
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Freelance Profile Section -->
         <section id="about" class="section-padding">
             <div class="container">
                 <div class="section-header text-center">
-                    <span class="section-subtitle" data-i18n="about.subtitle">GET TO KNOW ME</span>
-                    <h2 class="section-title" data-i18n="about.title">เกี่ยวกับตัวผม</h2>
+                    <span class="section-subtitle" data-i18n="about.subtitle">MEET THE DEVELOPER</span>
+                    <h2 class="section-title" data-i18n="about.title">เกี่ยวกับผู้พัฒนา</h2>
                     <div class="header-line"></div>
                 </div>
 
@@ -158,29 +389,29 @@
                         <div class="bio-icon">
                             <i class="fa-solid fa-code"></i>
                         </div>
-                        <h3 data-i18n="about.bio_heading">สร้างสรรค์นวัตกรรมดิจิทัล ด้วยความพิถีพิถัน</h3>
+                        <h3 data-i18n="about.bio_heading">เปลี่ยนไอเดียให้กลายเป็นระบบที่ใช้งานได้จริง</h3>
                         <p data-i18n="about.bio_p1">
-                            ผมเป็น Software Engineer & Full-Stack Developer ที่มุ่งมั่นพัฒนาเว็บและแอปพลิเคชันที่ใช้งานง่าย สวยงาม และสามารถขยายขนาด (Scalable) ได้อย่างมั่นคง
+                            สวัสดีครับ! ผม ณัฐพัฒน์ สุวรรณโท Full Stack Developer ผู้เชี่ยวชาญการเขียนโค้ดและออกแบบสถาปัตยกรรมระบบ Web Application, Admin Dashboard และ AI Integration
                         </p>
                         <p data-i18n="about.bio_p2">
-                            ด้วยประสบการณ์ในการออกแบบ UI/UX และการเขียนโค้ดทั้งด้าน Frontend และ Backend ผมพร้อมเปลี่ยนไอเดียที่ซับซ้อนให้กลายเป็นผลิตภัณฑ์ดิจิทัลที่สร้างมูลค่าจริงให้กับธุรกิจของคุณ
+                            ผมเน้นสร้างผลงานที่มีโค้ดสะอาด (Clean Code) ปลอดภัย และวางแผนระบบร่วมกับลูกค้าก่อนเริ่มงาน เพื่อให้ทุกงบประมาณของคุณคุ้มค่าสูงสุดครับ
                         </p>
 
                         <div class="bio-details">
                             <div class="bio-detail-item">
-                                <span class="detail-label" data-i18n="about.label_name">ชื่อ-นามสกุล:</span>
+                                <span class="detail-label">ชื่อ-นามสกุล:</span>
                                 <span class="detail-value">ณัฐพัฒน์ สุวรรณโท (Natthaphat Suwannatho)</span>
                             </div>
                             <div class="bio-detail-item">
-                                <span class="detail-label" data-i18n="about.label_role">ตำแหน่งงาน:</span>
+                                <span class="detail-label">ตำแหน่ง:</span>
                                 <span class="detail-value">Senior Full-Stack Developer</span>
                             </div>
                             <div class="bio-detail-item">
-                                <span class="detail-label" data-i18n="about.label_location">ที่อยู่:</span>
-                                <span class="detail-value">กรุงเทพมหานคร, ประเทศไทย</span>
+                                <span class="detail-label">พื้นที่ให้บริการ:</span>
+                                <span class="detail-value">กรุงเทพฯ &amp; ออนไลน์ทั่วประเทศ</span>
                             </div>
                             <div class="bio-detail-item">
-                                <span class="detail-label" data-i18n="about.label_email">อีเมล:</span>
+                                <span class="detail-label">อีเมลติดต่อ:</span>
                                 <span class="detail-value highlight-email">natthaphat.dev@example.com</span>
                             </div>
                         </div>
@@ -188,173 +419,118 @@
 
                     <div class="about-highlights-grid">
                         <div class="highlight-card">
-                            <div class="hl-icon"><i class="fa-solid fa-lightbulb"></i></div>
-                            <h4 data-i18n="about.hl1_title">แก้ปัญหาเชิงสร้างสรรค์</h4>
-                            <p data-i18n="about.hl1_desc">วิเคราะห์และแก้โจทย์ซับซ้อนได้อย่างรวดเร็ว โดยคำนึงถึงประสบการณ์ของผู้ใช้เป็นหลัก</p>
+                            <div class="hl-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h4>Professional Quality</h4>
+                            <p>เขียนโค้ดมาตรฐาน Clean Code ปลอดภัย โหลดไว และรองรับการขยายระบบในอนาคต</p>
                         </div>
                         <div class="highlight-card">
-                            <div class="hl-icon"><i class="fa-solid fa-bolt"></i></div>
-                            <h4 data-i18n="about.hl2_title">ความเร็วและประสิทธิภาพ</h4>
-                            <p data-i18n="about.hl2_desc">พัฒนาโค้ดที่มีโครงสร้างสะอาด (Clean Code) โหลดไว และตรงตามมาตรฐานความปลอดภัย</p>
+                            <div class="hl-icon"><i class="fa-solid fa-comments-dollar"></i></div>
+                            <h4>Consultancy First</h4>
+                            <p>ให้คำปรึกษาและช่วยวางโครงสร้างระบบก่อนเริ่มงาน เพื่อความคุ้มค่าสูงสุด</p>
                         </div>
                         <div class="highlight-card">
-                            <div class="hl-icon"><i class="fa-solid fa-palette"></i></div>
-                            <h4 data-i18n="about.hl3_title">ดีไซน์ทันสมัย (Modern UI)</h4>
-                            <p data-i18n="about.hl3_desc">สร้างอินเทอร์เฟซที่ดึงดูดสายตาด้วย Glassmorphism, Micro-animations และ Responsive Layout</p>
+                            <div class="hl-icon"><i class="fa-solid fa-server"></i></div>
+                            <h4>Ready to Use</h4>
+                            <p>Setup Domain, Hosting, SSL HTTPS พร้อมเปิดใช้งานจริงได้ทันที</p>
                         </div>
                         <div class="highlight-card">
-                            <div class="hl-icon"><i class="fa-solid fa-people-group"></i></div>
-                            <h4 data-i18n="about.hl4_title">การทำงานเป็นทีม</h4>
-                            <p data-i18n="about.hl4_desc">สื่อสารชัดเจน ทำงานร่วมกับดีไซเนอร์ และทีมธุรกิจได้อย่างราบรื่นแบบ Agile</p>
+                            <div class="hl-icon"><i class="fa-solid fa-headset"></i></div>
+                            <h4>After Support</h4>
+                            <p>มีประกันและดูแลหลังจบงาน ช่วยเหลือให้คำปรึกษาตลอดการใช้งาน</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Section -->
+        <!-- Tech Stack & Skills Section -->
         <section id="skills" class="section-padding bg-alt">
             <div class="container">
                 <div class="section-header text-center">
-                    <span class="section-subtitle" data-i18n="skills.subtitle">TECH STACK & EXPERTISE</span>
-                    <h2 class="section-title" data-i18n="skills.title">ทักษะและความเชี่ยวชาญ</h2>
+                    <span class="section-subtitle" data-i18n="skills.subtitle">TECH STACK & TOOLS</span>
+                    <h2 class="section-title" data-i18n="skills.title">เครื่องมือและเทคโนโลยีที่เลือกใช้</h2>
                     <div class="header-line"></div>
                 </div>
 
                 <!-- Category Filters -->
                 <div class="skills-tabs">
-                    <button class="tab-btn active" data-filter="all" data-i18n="skills.tab_all">ทั้งหมด</button>
+                    <button class="tab-btn active" data-filter="all">ทั้งหมด</button>
                     <button class="tab-btn" data-filter="frontend">Frontend</button>
-                    <button class="tab-btn" data-filter="backend">Backend & DB</button>
-                    <button class="tab-btn" data-filter="tools">Tools & DevOps</button>
-                    <button class="tab-btn" data-filter="design">Design & Others</button>
+                    <button class="tab-btn" data-filter="backend">Backend &amp; DB</button>
+                    <button class="tab-btn" data-filter="ai">AI &amp; Integrations</button>
                 </div>
 
                 <div class="skills-grid" id="skillsGrid">
-                    <!-- Skill Item 1 -->
+                    <!-- Vue & Next.js -->
                     <div class="skill-card" data-category="frontend">
                         <div class="skill-head">
-                            <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+                            <div class="skill-icon"><i class="fa-brands fa-vuejs"></i></div>
                             <div class="skill-info">
-                                <h3>HTML5 & CSS3 / SCSS</h3>
+                                <h3>Vue.js 3 &amp; Next.js 14</h3>
                                 <span class="skill-percent">95%</span>
                             </div>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 95%"></div>
-                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 95%"></div></div>
                     </div>
 
-                    <!-- Skill Item 2 -->
+                    <!-- JS/TS -->
                     <div class="skill-card" data-category="frontend">
                         <div class="skill-head">
                             <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
                             <div class="skill-info">
-                                <h3>JavaScript (ES6+) & TypeScript</h3>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                        </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 90%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Skill Item 3 -->
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
-                            <div class="skill-info">
-                                <h3>React.js & Next.js</h3>
+                                <h3>JavaScript (ES6+) &amp; TypeScript</h3>
                                 <span class="skill-percent">92%</span>
                             </div>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 92%"></div>
-                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 92%"></div></div>
                     </div>
 
-                    <!-- Skill Item 4 -->
+                    <!-- Node.js & Express -->
                     <div class="skill-card" data-category="backend">
                         <div class="skill-head">
                             <div class="skill-icon"><i class="fa-brands fa-node-js"></i></div>
                             <div class="skill-info">
-                                <h3>Node.js & Express.js</h3>
-                                <span class="skill-percent">88%</span>
+                                <h3>Node.js &amp; Express.js API</h3>
+                                <span class="skill-percent">90%</span>
                             </div>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 88%"></div>
-                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 90%"></div></div>
                     </div>
 
-                    <!-- Skill Item 5 -->
+                    <!-- Python & FastAPI -->
                     <div class="skill-card" data-category="backend">
                         <div class="skill-head">
                             <div class="skill-icon"><i class="fa-brands fa-python"></i></div>
                             <div class="skill-info">
-                                <h3>Python & FastAPI</h3>
-                                <span class="skill-percent">82%</span>
+                                <h3>Python &amp; FastAPI</h3>
+                                <span class="skill-percent">88%</span>
                             </div>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 82%"></div>
-                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 88%"></div></div>
                     </div>
 
-                    <!-- Skill Item 6 -->
+                    <!-- PostgreSQL & MySQL -->
                     <div class="skill-card" data-category="backend">
                         <div class="skill-head">
                             <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
                             <div class="skill-info">
-                                <h3>PostgreSQL & MongoDB</h3>
-                                <span class="skill-percent">85%</span>
+                                <h3>PostgreSQL, MySQL &amp; Firebase</h3>
+                                <span class="skill-percent">90%</span>
                             </div>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 85%"></div>
-                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 90%"></div></div>
                     </div>
 
-                    <!-- Skill Item 7 -->
-                    <div class="skill-card" data-category="tools">
+                    <!-- AI GPT API & LINE Messaging -->
+                    <div class="skill-card" data-category="ai">
                         <div class="skill-head">
-                            <div class="skill-icon"><i class="fa-brands fa-git-alt"></i></div>
+                            <div class="skill-icon"><i class="fa-solid fa-robot"></i></div>
                             <div class="skill-info">
-                                <h3>Git & GitHub Workflows</h3>
+                                <h3>OpenAI GPT API &amp; LINE OA API</h3>
                                 <span class="skill-percent">92%</span>
                             </div>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 92%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Skill Item 8 -->
-                    <div class="skill-card" data-category="tools">
-                        <div class="skill-head">
-                            <div class="skill-icon"><i class="fa-brands fa-docker"></i></div>
-                            <div class="skill-info">
-                                <h3>Docker & CI/CD Pipelines</h3>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                        </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 80%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Skill Item 9 -->
-                    <div class="skill-card" data-category="design">
-                        <div class="skill-head">
-                            <div class="skill-icon"><i class="fa-brands fa-figma"></i></div>
-                            <div class="skill-info">
-                                <h3>Figma & Wireframing</h3>
-                                <span class="skill-percent">87%</span>
-                            </div>
-                        </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 87%"></div>
-                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 92%"></div></div>
                     </div>
                 </div>
             </div>
@@ -364,100 +540,91 @@
         <section id="projects" class="section-padding">
             <div class="container">
                 <div class="section-header text-center">
-                    <span class="section-subtitle" data-i18n="projects.subtitle">MY FEATURED WORK</span>
-                    <h2 class="section-title" data-i18n="projects.title">ผลงานเด่นคัดสรร</h2>
+                    <span class="section-subtitle" data-i18n="projects.subtitle">PORTFOLIO SHOWCASE</span>
+                    <h2 class="section-title" data-i18n="projects.title">ตัวอย่างผลงานที่พัฒนาแล้ว</h2>
                     <div class="header-line"></div>
                 </div>
 
-                <!-- Category Filters -->
-                <div class="project-filters">
-                    <button class="proj-filter-btn active" data-filter="all" data-i18n="projects.filter_all">ทั้งหมด</button>
-                    <button class="proj-filter-btn" data-filter="webapp" data-i18n="projects.filter_web">เว็บแอปพลิเคชัน</button>
-                    <button class="proj-filter-btn" data-filter="mobile" data-i18n="projects.filter_mobile">โมบายแอป</button>
-                    <button class="proj-filter-btn" data-filter="ecommerce" data-i18n="projects.filter_ecommerce">อีคอมเมิร์ซ</button>
-                </div>
-
                 <div class="projects-grid" id="projectsGrid">
-                    <!-- Project Card 1 -->
-                    <div class="project-card" data-category="webapp">
+                    <!-- Project 1 -->
+                    <div class="project-card">
                         <div class="project-img-wrapper">
                             <img src="assets/images/project1.jpg" alt="AI Analytics Dashboard" class="project-img">
                             <div class="project-overlay">
                                 <button class="btn btn-sm btn-primary view-project-btn" data-id="p1">
-                                    <i class="fa-solid fa-eye"></i> <span data-i18n="projects.view_details">ดูรายละเอียด</span>
+                                    <i class="fa-solid fa-eye"></i> ดูรายละเอียด
                                 </button>
                             </div>
                         </div>
                         <div class="project-body">
                             <div class="project-tags">
-                                <span class="tag">React</span>
-                                <span class="tag">TypeScript</span>
-                                <span class="tag">ChartJS</span>
-                                <span class="tag">AI API</span>
+                                <span class="tag">Vue 3 / Next.js</span>
+                                <span class="tag">Node.js</span>
+                                <span class="tag">AI Chatbot</span>
                             </div>
-                            <h3 class="project-title">Smart AI Analytics Dashboard</h3>
-                            <p class="project-desc" data-i18n="projects.p1_desc">
-                                แพลตฟอร์มวิเคราะห์ข้อมูลธุรกิจอัจฉริยะแบบเรียลไทม์ พร้อมระบบสรุปผลด้วย AI และการตั้งค่า Notification อัตโนมัติ
+                            <h3 class="project-title">Smart AI Business Dashboard</h3>
+                            <p class="project-desc">
+                                แพลตฟอร์มวิเคราะห์ข้อมูลธุรกิจอัจฉริยะแบบเรียลไทม์ พร้อมระบบสรุปผลด้วย AI และแจ้งเตือนเข้า LINE Notify
                             </p>
                             <div class="project-footer">
                                 <button class="btn-link view-project-btn" data-id="p1">
-                                    <span data-i18n="projects.read_more">อ่านเพิ่มเติม</span> <i class="fa-solid fa-arrow-right"></i>
+                                    ดูรายละเอียด <i class="fa-solid fa-arrow-right"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Project Card 2 -->
-                    <div class="project-card" data-category="mobile">
+                    <!-- Project 2 -->
+                    <div class="project-card">
                         <div class="project-img-wrapper">
-                            <img src="assets/images/project2.jpg" alt="Smart Home App" class="project-img">
+                            <img src="assets/images/project2.jpg" alt="Smart Home Control App" class="project-img">
                             <div class="project-overlay">
                                 <button class="btn btn-sm btn-primary view-project-btn" data-id="p2">
-                                    <i class="fa-solid fa-eye"></i> <span data-i18n="projects.view_details">ดูรายละเอียด</span>
+                                    <i class="fa-solid fa-eye"></i> ดูรายละเอียด
                                 </button>
                             </div>
                         </div>
                         <div class="project-body">
                             <div class="project-tags">
                                 <span class="tag">React Native</span>
-                                <span class="tag">Node.js</span>
+                                <span class="tag">Firebase</span>
                                 <span class="tag">IoT WebSockets</span>
                             </div>
-                            <h3 class="project-title">IoT Smart Home Control Mobile App</h3>
-                            <p class="project-desc" data-i18n="projects.p2_desc">
-                                แอปพลิเคชันควบคุมอุปกรณ์ภายในบ้านสมาร์ทโฮม ตรวจสอบพลังงานไฟฟ้า และเปิดปิดอุปกรณ์ผ่านอินเทอร์เน็ต
+                            <h3 class="project-title">IoT Smart Home Mobile Controller</h3>
+                            <p class="project-desc">
+                                แอปพลิเคชันควบคุมอุปกรณ์สมาร์ตโฮม แสดงสถิติกำลังไฟฟ้าแบบเรียลไทม์ และระบบสั่งการด้วยเสียง
                             </p>
                             <div class="project-footer">
                                 <button class="btn-link view-project-btn" data-id="p2">
-                                    <span data-i18n="projects.read_more">อ่านเพิ่มเติม</span> <i class="fa-solid fa-arrow-right"></i>
+                                    ดูรายละเอียด <i class="fa-solid fa-arrow-right"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Project Card 3 -->
-                    <div class="project-card" data-category="ecommerce">
+                    <!-- Project 3 -->
+                    <div class="project-card">
                         <div class="project-img-wrapper">
                             <img src="assets/images/project3.jpg" alt="Luxury E-Commerce Platform" class="project-img">
                             <div class="project-overlay">
                                 <button class="btn btn-sm btn-primary view-project-btn" data-id="p3">
-                                    <i class="fa-solid fa-eye"></i> <span data-i18n="projects.view_details">ดูรายละเอียด</span>
+                                    <i class="fa-solid fa-eye"></i> ดูรายละเอียด
                                 </button>
                             </div>
                         </div>
                         <div class="project-body">
                             <div class="project-tags">
                                 <span class="tag">Next.js 14</span>
-                                <span class="tag">Stripe Payments</span>
+                                <span class="tag">Stripe API</span>
                                 <span class="tag">PostgreSQL</span>
                             </div>
                             <h3 class="project-title">Luxury Fashion E-Commerce Store</h3>
-                            <p class="project-desc" data-i18n="projects.p3_desc">
-                                เว็บไซต์ช้อปปิ้งสินค้าแฟชั่นระดับหรูหรา รองรับระบบชำระเงินหลายสกุล ระบบจัดการสต็อก และ SEO ประสิทธิภาพสูง
+                            <p class="project-desc">
+                                เว็บไซต์ช้อปปิ้งสินค้าแบรนด์เนม พร้อมระบบชำระเงิน Stripe/PromptPay ระบบตัดสต็อก และ Admin หลังบ้าน
                             </p>
                             <div class="project-footer">
                                 <button class="btn-link view-project-btn" data-id="p3">
-                                    <span data-i18n="projects.read_more">อ่านเพิ่มเติม</span> <i class="fa-solid fa-arrow-right"></i>
+                                    ดูรายละเอียด <i class="fa-solid fa-arrow-right"></i>
                                 </button>
                             </div>
                         </div>
@@ -466,130 +633,66 @@
             </div>
         </section>
 
-        <!-- Timeline Section -->
-        <section id="timeline" class="section-padding bg-alt">
+        <!-- Why Choose Me Section -->
+        <section id="whyus" class="section-padding bg-alt">
             <div class="container">
                 <div class="section-header text-center">
-                    <span class="section-subtitle" data-i18n="timeline.subtitle">CAREER & EDUCATION</span>
-                    <h2 class="section-title" data-i18n="timeline.title">เส้นทางประสบการณ์และการศึกษา</h2>
+                    <span class="section-subtitle">WORKFLOW & GUARANTEE</span>
+                    <h2 class="section-title">ขั้นตอนการสั่งทำและรับประกัน</h2>
                     <div class="header-line"></div>
                 </div>
 
-                <div class="timeline-wrapper">
-                    <!-- Timeline item 1 -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"><i class="fa-solid fa-briefcase"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">2024 - ปัจจุบัน</span>
-                            <h3 class="timeline-role">Senior Full-Stack Developer</h3>
-                            <h4 class="timeline-org">InnovateTech Solutions Thailand</h4>
-                            <p class="timeline-text" data-i18n="timeline.t1_desc">
-                                นำทีมพัฒนาเว็บแอปพลิเคชันระดับองค์กร ออกแบบ Microservices Architecture และเพิ่มความเร็วของระบบขึ้น 40%
-                            </p>
-                        </div>
+                <div class="process-steps-grid">
+                    <div class="process-card">
+                        <div class="step-num">01</div>
+                        <h3>Step 1: ทักแชทบรีฟงานฟรี</h3>
+                        <p>พูดคุยความต้องการ แจ้งฟีเจอร์และงบประมาณ ปรึกษาฟรีโดยไม่มีค่าใช้จ่าย</p>
                     </div>
 
-                    <!-- Timeline item 2 -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"><i class="fa-solid fa-laptop-code"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">2022 - 2024</span>
-                            <h3 class="timeline-role">Frontend Specialist & UI Developer</h3>
-                            <h4 class="timeline-org">Creative Cloud Digital Studio</h4>
-                            <p class="timeline-text" data-i18n="timeline.t2_desc">
-                                พัฒนา Web Application และ Interactive Dashboards ด้วย React, Next.js และ Tailwind CSS ให้กับลูกค้าระดับนานาชาติ
-                            </p>
-                        </div>
+                    <div class="process-card">
+                        <div class="step-num">02</div>
+                        <h3>Step 2: ตกลงขอบเขตงาน &amp; ใบเสนอราคา</h3>
+                        <p>จัดทำรายละเอียดขอบเขตงาน (Scope of Work) กำหนดวันส่งมอบงาน และชำระเงินตามงวด</p>
                     </div>
 
-                    <!-- Timeline item 3 -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <div class="timeline-content">
-                            <span class="timeline-date">2018 - 2022</span>
-                            <h3 class="timeline-role">ปริญญาตรี วิทยาการคอมพิวเตอร์ (B.Sc. Computer Science)</h3>
-                            <h4 class="timeline-org">มหาวิทยาลัยเทคโนโลยีชั้นนำ (Honors)</h4>
-                            <p class="timeline-text" data-i18n="timeline.t3_desc">
-                                สำเร็จการศึกษาเกียรตินิยม ได้รับรางวัลโปรเจกต์ดีเด่นสาขาพัฒนาซอฟต์แวร์ประยุกต์และวิทยาการข้อมูล
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section class="section-padding">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-subtitle" data-i18n="testimonials.subtitle">WHAT PEOPLE SAY</span>
-                    <h2 class="section-title" data-i18n="testimonials.title">เสียงสะท้อนจากผู้ร่วมงาน</h2>
-                    <div class="header-line"></div>
-                </div>
-
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <div class="stars">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="quote-text" data-i18n="testimonials.q1">
-                            "ณัฐพัทธ์เป็นนักพัฒนาที่มีความเชี่ยวชาญทั้งเรื่องโค้ดและดีไซน์อย่างจริงจัง งานส่งตรงเวลาและคุณภาพสูงเกินความคาดหมายครับ!"
-                        </p>
-                        <div class="client-info">
-                            <div class="client-avatar">ก</div>
-                            <div>
-                                <h4 class="client-name">คุณกิตติศักดิ์ ภักดี</h4>
-                                <span class="client-title">CTO, TechStart Co., Ltd.</span>
-                            </div>
-                        </div>
+                    <div class="process-card">
+                        <div class="step-num">03</div>
+                        <h3>Step 3: พัฒนาระบบ &amp; อัปเดตความคืบหน้า</h3>
+                        <p>ลงมือเขียนโค้ดตามมาตรฐาน Clean Code พร้อมรายงานความคืบหน้าเป็นระยะ</p>
                     </div>
 
-                    <div class="testimonial-card">
-                        <div class="stars">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="quote-text" data-i18n="testimonials.q2">
-                            "ประทับใจกับการใส่ใจในรายละเอียด UX/UI มาก ระบบทำงานลื่นไหลและทีมงานชอบใช้งานมาก แนะนำมากๆ ครับ"
-                        </p>
-                        <div class="client-info">
-                            <div class="client-avatar">ศ</div>
-                            <div>
-                                <h4 class="client-name">คุณศิรินทร์ วงษ์สว่าง</h4>
-                                <span class="client-title">Product Owner, GlobalRetail</span>
-                            </div>
-                        </div>
+                    <div class="process-card">
+                        <div class="step-num">04</div>
+                        <h3>Step 4: ส่งมอบ สอนใช้งาน &amp; ดูแลหลังจบงาน</h3>
+                        <p>Setup Hosting ให้พร้อมใช้ สอนใช้งานระบบ มีประกันดูแลแก้ไขบั๊กฟรี 30 วัน</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="section-padding bg-alt">
+        <section id="contact" class="section-padding">
             <div class="container">
                 <div class="section-header text-center">
-                    <span class="section-subtitle" data-i18n="contact.subtitle">GET IN TOUCH</span>
-                    <h2 class="section-title" data-i18n="contact.title">ติดต่อและพูดคุยโปรเจกต์</h2>
+                    <span class="section-subtitle">GET IN TOUCH</span>
+                    <h2 class="section-title">ทักแชทสอบถาม &amp; ประเมินราคาฟรี</h2>
                     <div class="header-line"></div>
                 </div>
 
                 <div class="contact-grid">
                     <!-- Contact Info -->
                     <div class="contact-info-wrapper">
-                        <h3 data-i18n="contact.info_heading">มาเริ่มสร้างโปรเจกต์ใหม่ด้วยกัน</h3>
-                        <p data-i18n="contact.info_desc">
-                            ไม่ว่าคุณจะมีไอเดียโปรเจกต์ใหม่ ต้องการคำปรึกษาด้านไอที หรือหาผู้ร่วมทีมพัฒนา สามารถทักมาคุยได้เสมอครับ!
-                        </p>
+                        <h3>พร้อมสร้างระบบให้ธุรกิจของคุณแล้วหรือยัง?</h3>
+                        <p>ส่งข้อความเพื่อพูดคุยรายละเอียดบรีฟงาน ปรึกษาแนวทางพัฒนา หรือขอใบเสนอราคาได้ทันทีครับ</p>
 
                         <div class="info-list">
                             <div class="info-item">
                                 <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
                                 <div>
-                                    <span class="info-label" data-i18n="contact.label_email">อีเมลส่งข้อความ</span>
+                                    <span class="info-label">อีเมลส่งข้อความ</span>
                                     <div class="copy-email-box">
                                         <span id="emailText">natthaphat.dev@example.com</span>
-                                        <button class="btn-copy" id="copyEmailBtn" title="คัดลอกอีเมล">
-                                            <i class="fa-regular fa-copy"></i>
-                                        </button>
+                                        <button class="btn-copy" id="copyEmailBtn" title="คัดลอกอีเมล"><i class="fa-regular fa-copy"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -597,36 +700,27 @@
                             <div class="info-item">
                                 <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                                 <div>
-                                    <span class="info-label" data-i18n="contact.label_phone">เบอร์โทรศัพท์</span>
+                                    <span class="info-label">เบอร์โทรศัพท์</span>
                                     <div class="info-text">+66 81 234 5678</div>
                                 </div>
                             </div>
 
                             <div class="info-item">
-                                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="info-icon"><i class="fa-solid fa-comments"></i></div>
                                 <div>
-                                    <span class="info-label" data-i18n="contact.label_location">สถานที่</span>
-                                    <div class="info-text">กรุงเทพมหานคร, ประเทศไทย (Bangkok, Thailand)</div>
+                                    <span class="info-label">ตอบกลับรวดเร็ว</span>
+                                    <div class="info-text">เฉลี่ยภายใน 9 นาที (ทุกวัน 09:00 - 22:00 น.)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Social Media Links -->
                         <div class="social-box">
-                            <h4 data-i18n="contact.social_title">ติดตามผลงานย้อนหลัง</h4>
+                            <h4>ช่องทางโซเชียลมีเดีย</h4>
                             <div class="social-links">
-                                <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
-                                    <i class="fa-brands fa-github"></i>
-                                </a>
-                                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
-                                    <i class="fa-brands fa-linkedin-in"></i>
-                                </a>
-                                <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
-                                    <i class="fa-brands fa-facebook-f"></i>
-                                </a>
-                                <a href="https://twitter.com" target="_blank" rel="noopener" class="social-btn" aria-label="Twitter">
-                                    <i class="fa-brands fa-x-twitter"></i>
-                                </a>
+                                <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="https://line.me" target="_blank" rel="noopener" class="social-btn" aria-label="LINE"><i class="fa-brands fa-line"></i></a>
                             </div>
                         </div>
                     </div>
@@ -635,27 +729,33 @@
                     <div class="contact-form-card">
                         <form id="contactForm">
                             <div class="form-group">
-                                <label for="contactName" data-i18n="contact.form_name">ชื่อของคุณ *</label>
-                                <input type="text" id="contactName" class="form-input" placeholder="สมชาย ใจดี" required>
+                                <label for="contactName">ชื่อผู้ติดต่อ / ชื่อบริษัท *</label>
+                                <input type="text" id="contactName" class="form-input" placeholder="คุณสมชาย (บริษัท เทคโซลูชัน จำกัด)" required>
                             </div>
 
                             <div class="form-group">
-                                <label for="contactEmail" data-i18n="contact.form_email">อีเมลของคุณ *</label>
-                                <input type="email" id="contactEmail" class="form-input" placeholder="somchai@example.com" required>
+                                <label for="contactEmail">อีเมล หรือ เบอร์โทรติดต่อ *</label>
+                                <input type="text" id="contactEmail" class="form-input" placeholder="somchai@example.com หรือ 081-xxx-xxxx" required>
                             </div>
 
                             <div class="form-group">
-                                <label for="contactSubject" data-i18n="contact.form_subject">หัวข้อเรื่อง</label>
-                                <input type="text" id="contactSubject" class="form-input" placeholder="สอบถามเกี่ยวกับบริการเว็บแอป..." required>
+                                <label for="contactPackage">สนใจแพ็กเกจ / บริการ</label>
+                                <select id="contactPackage" class="form-input">
+                                    <option value="Branding Online (฿5,500)">🟢 Branding Online (฿5,500.-)</option>
+                                    <option value="Starter Web (฿9,900)">🟡 Starter Web (฿9,900.-)</option>
+                                    <option value="Business WebApp (฿25,000)">🔵 Business WebApp (฿25,000.-)</option>
+                                    <option value="Enterprise & AI (฿35,900)">🔴 Enterprise Full Stack & AI (฿35,900.-)</option>
+                                    <option value="Custom Quote">⚙️ คำนวณราคาตามสั่ง (Custom Scope)</option>
+                                </select>
                             </div>
 
                             <div class="form-group">
-                                <label for="contactMessage" data-i18n="contact.form_message">รายละเอียดข้อความ *</label>
-                                <textarea id="contactMessage" rows="5" class="form-input" placeholder="พิมพ์ข้อความรายละเอียดที่นี่..." required></textarea>
+                                <label for="contactMessage">รายละเอียดบรีฟงานเบื้องต้น *</label>
+                                <textarea id="contactMessage" rows="4" class="form-input" placeholder="อธิบายเว็บหรือระบบที่ต้องการ เช่น ต้องการทำเว็บขายสินค้า พร้อมระบบหลังบ้านจัดการสต็อก..." required></textarea>
                             </div>
 
                             <button type="submit" class="btn btn-primary btn-full">
-                                <i class="fa-solid fa-paper-plane"></i> <span data-i18n="contact.btn_send">ส่งข้อความหาผม</span>
+                                <i class="fa-solid fa-paper-plane"></i> ส่งข้อความประเมินราคาฟรี
                             </button>
                         </form>
                     </div>
@@ -668,7 +768,7 @@
     <footer class="footer">
         <div class="container footer-container">
             <p class="copyright">
-                &copy; <span id="yearSpan">2026</span> <strong>Natthaphat Suwannatho</strong>. All Rights Reserved. Crafted with <i class="fa-solid fa-heart heart-icon"></i> &amp; Clean Code.
+                &copy; <span id="yearSpan">2026</span> <strong>Natthaphat Suwannatho</strong>. All Rights Reserved. Full Stack Developer &amp; Web Solutions.
             </p>
             <a href="#hero" class="back-to-top" aria-label="Back to top">
                 <i class="fa-solid fa-arrow-up"></i>
@@ -680,9 +780,7 @@
     <div class="modal-overlay" id="projectModal">
         <div class="modal-content">
             <button class="modal-close" id="modalCloseBtn">&times;</button>
-            <div id="modalBody">
-                <!-- Dynamically injected project content -->
-            </div>
+            <div id="modalBody"></div>
         </div>
     </div>
 
@@ -693,22 +791,20 @@
             <div class="resume-paper">
                 <div class="resume-header">
                     <h2>ณัฐพัฒน์ สุวรรณโท (Natthaphat Suwannatho)</h2>
-                    <p class="resume-sub">Senior Full-Stack Software Engineer & UI/UX Developer</p>
+                    <p class="resume-sub">Senior Full-Stack Software Engineer &amp; Web App Specialist</p>
                     <p class="resume-contacts">Bangkok, Thailand | natthaphat.dev@example.com | +66 81 234 5678</p>
                 </div>
                 <hr>
                 <div class="resume-section">
                     <h3><i class="fa-solid fa-user"></i> Summary</h3>
-                    <p>Dynamic Software Engineer with over 4 years of hands-on experience designing and delivering high-performance web and mobile applications using React, Next.js, Node.js, and cloud ecosystems.</p>
+                    <p>Full-Stack Software Engineer with expertise in building high-performance web applications, admin dashboards, custom REST APIs, and AI integrations (OpenAI GPT, LINE OA, Telegram).</p>
                 </div>
                 <div class="resume-section">
-                    <h3><i class="fa-solid fa-briefcase"></i> Experience</h3>
-                    <p><strong>Senior Full-Stack Developer</strong> @ InnovateTech (2024 - Present)</p>
-                    <p><strong>Frontend Specialist</strong> @ Creative Cloud Studio (2022 - 2024)</p>
-                </div>
-                <div class="resume-section">
-                    <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
-                    <p><strong>B.Sc. Computer Science (Honors)</strong> @ Leading Technical University (2018 - 2022)</p>
+                    <h3><i class="fa-solid fa-wrench"></i> Core Services &amp; Packages</h3>
+                    <p>• <strong>Branding Online (฿5,500)</strong> - Single Page Vue/HTML Landing Page</p>
+                    <p>• <strong>Starter Web (฿9,900)</strong> - 2-3 Page Business Site + Contact Form</p>
+                    <p>• <strong>Business WebApp (฿25,000)</strong> - Landing + Admin Dashboard + CRUD</p>
+                    <p>• <strong>Enterprise &amp; AI (฿35,900)</strong> - Next.js + Node.js + AI Chatbot</p>
                 </div>
                 <div class="resume-action-bar">
                     <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> พิมพ์ / Save PDF</button>
